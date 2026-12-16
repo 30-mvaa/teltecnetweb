@@ -346,7 +346,7 @@
 
     /* ---- Mensajes en pantalla (texto seguro + enlaces a WhatsApp/teléfono/web) ---- */
     var appendRich = function (el, text) {
-      var re = /(https?:\/\/[^\s)]+|098\s?451\s?7703|info@teltecnet\.com)/g, last = 0, m;
+      var re = /(https?:\/\/[^\s)]+|098\s?451\s?7703|teltecnet@outlook\.com)/g, last = 0, m;
       while ((m = re.exec(text))) {
         if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
         var a = document.createElement('a'), v = m[0].replace(/[.,;:]+$/, '');
