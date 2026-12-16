@@ -324,52 +324,162 @@
     $$('.quote', track).forEach(function (q) { var c = q.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
   });
 
-  /* ---------- Asistente T&T (respuestas guiadas → WhatsApp) ---------- */
+  /* ---------- Asistente T&T ----------
+     1. Con el sitio publicado, conversa con IA real (POST /api/chat → Workers AI), con memoria
+        de la conversación e información oficial de TelTec.
+     2. Si la IA no responde (sin internet, archivo abierto en local), contesta un asistente local
+        que entiende sectores, número de personas, usos y problemas comunes. */
   safe('assistant', function () {
-    var fab = $('#botFab'), chat = $('#chat'), log = $('#chatLog'), quick = $('#quick'), form = $('#chatForm'), input = $('#chatInput'), hello = $('#botHello'), started = false;
-    var KB = [
-      { k: ['plan', 'precio', 'cuesta', 'costo', 'valor', 'tarifa'], a: 'Tenemos 4 planes con instalación incluida:\n• Personalizado — $10\n• Básico — $15\n• Tercera Edad — $18\n• Familiar — $20 (el más popular)\n¿Quieres que te recomiende uno? Usa el recomendador de la página o cuéntame cuántos son en casa.', q: ['Recomiéndame un plan', 'Cobertura', 'Hablar con un asesor'] },
-      { k: ['recomien', 'cual', 'cuál', 'personas', 'somos'], a: 'Te llevo al recomendador: mueve los controles y en 10 segundos ves tu plan ideal.', go: '#recomendador', q: ['Ver planes', 'Cobertura'] },
-      { k: ['cobertura', 'llega', 'sector', 'zona', 'comunidad', 'tambo', 'ingapirca', 'sisid'], a: 'Llegamos a 20 sectores del Cañar: Tambo, Ingapirca, Sisid, Zharo, Galuay, Cashaloma y más. Escribe tu sector en el buscador de cobertura y te digo al instante.', go: '#cobertura', q: ['Instalación', 'Ver planes'] },
-      { k: ['instal', 'cuando', 'cuándo', 'tiempo', 'demora'], a: 'Instalamos en 24 a 48 horas hábiles una vez confirmada la cobertura en tu sector. ¡La instalación está incluida!', q: ['Contratar ahora', 'Cobertura'] },
-      { k: ['soporte', 'falla', 'problema', 'lento', 'no tengo', 'cayó', 'caido', 'caído'], a: 'Nuestro soporte técnico local atiende 24/7. Escríbenos por WhatsApp con tu nombre y sector y lo resolvemos.', wa: 'Hola TelTec Net, necesito soporte técnico.', q: ['Hablar con un asesor'] },
-      { k: ['camara', 'cámara', 'alarma', 'seguridad', 'cierre', 'porton', 'portón', 'domot', 'software'], a: 'También instalamos cámaras HD y 2K+, alarmas con monitoreo, cierres eléctricos, domótica y desarrollamos software a medida. ¿Te preparo una cotización?', wa: 'Hola TelTec Net, quiero cotizar un servicio de seguridad/tecnología.', q: ['Hablar con un asesor', 'Ver planes'] },
-      { k: ['pago', 'pagar', 'transferencia', 'deposito', 'depósito'], a: 'Para métodos de pago escríbenos por WhatsApp y te indicamos las opciones disponibles.', wa: 'Hola TelTec Net, ¿cuáles son los métodos de pago?', q: ['Hablar con un asesor'] },
-      { k: ['contrat', 'quiero', 'asesor', 'whatsapp', 'humano', 'llamar'], a: '¡Genial! Te paso con un asesor por WhatsApp. También puedes llamar al 098 451 7703.', wa: 'Hola TelTec Net, quiero contratar el servicio.', q: ['Ver planes'] },
-      { k: ['hola', 'buenas', 'buenos'], a: '¡Hola! Soy el asistente de TelTec Net. Puedo ayudarte con planes, cobertura, instalación, soporte o seguridad.', q: ['Ver planes', 'Cobertura', 'Instalación'] }
-    ];
-    var map = { 'Ver planes': 'planes', 'Recomiéndame un plan': 'recomienda', 'Cobertura': 'cobertura', 'Instalación': 'instalación', 'Hablar con un asesor': 'asesor', 'Contratar ahora': 'contratar', 'Soporte': 'soporte', 'Cámaras y seguridad': 'cámaras' };
+    var fab = $('#botFab'), chat = $('#chat'), log = $('#chatLog'), quick = $('#quick'), form = $('#chatForm'), input = $('#chatInput'), hello = $('#botHello');
+    var started = false, busy = false, history = [], mem = { zone: null, people: null, plan: null };
+    var API = '/api/chat', useAI = /^https?:$/.test(location.protocol);
+
+    var strip = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+    var has = function (t, words) { return words.some(function (w) { return t.indexOf(w) > -1; }); };
+    var saludo = function () { var h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; };
+
+    /* ---- Mensajes en pantalla (texto seguro + enlaces a WhatsApp/teléfono/web) ---- */
+    var appendRich = function (el, text) {
+      var re = /(https?:\/\/[^\s)]+|098\s?451\s?7703|info@teltecnet\.com)/g, last = 0, m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var a = document.createElement('a'), v = m[0].replace(/[.,;:]+$/, '');
+        a.textContent = v;
+        a.href = /^http/.test(v) ? v : (v.indexOf('@') > -1 ? 'mailto:' + v : WA);
+        if (/^http/.test(a.href) && a.href.indexOf(location.origin) !== 0) { a.target = '_blank'; a.rel = 'noopener'; }
+        el.appendChild(a); last = m.index + v.length; re.lastIndex = last;
+      }
+      if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+    };
     var add = function (who, text, link) {
-      var m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text;
-      if (link) { m.appendChild(document.createElement('br')); var a = document.createElement('a'); a.href = link.href; a.textContent = link.text; if (link.href.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; } m.appendChild(a); }
+      var m = document.createElement('div'); m.className = 'msg ' + who;
+      text = text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '');
+      if (who === 'bot') appendRich(m, text); else m.textContent = text;
+      if (link) { m.appendChild(document.createElement('br')); var a = document.createElement('a'); a.href = link.href; a.textContent = link.text; if (/^http/.test(link.href)) { a.target = '_blank'; a.rel = 'noopener'; } m.appendChild(a); }
       log.appendChild(m); log.scrollTop = log.scrollHeight;
+    };
+    var typing = function () {
+      var t = document.createElement('div'); t.className = 'msg bot'; t.setAttribute('aria-label', 'Escribiendo');
+      t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.appendChild(t); log.scrollTop = log.scrollHeight; return t;
     };
     var setQuick = function (arr) {
       quick.innerHTML = '';
-      arr.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { ask(t); }); quick.appendChild(b); });
+      arr.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { send(t); }); quick.appendChild(b); });
     };
-    var reply = function (text) {
-      var t = text.toLowerCase(), hit = null;
-      for (var i = 0; i < KB.length && !hit; i++) if (KB[i].k.some(function (w) { return t.indexOf(w) > -1; })) hit = KB[i];
-      var typing = document.createElement('div'); typing.className = 'msg bot'; typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; log.appendChild(typing); log.scrollTop = log.scrollHeight;
-      setTimeout(function () {
-        typing.remove();
-        if (!hit) { add('bot', 'No estoy seguro de eso, pero un asesor te responde enseguida.', { href: waLink('Hola TelTec Net, tengo una consulta: ' + text), text: 'Preguntar por WhatsApp →' }); setQuick(['Ver planes', 'Cobertura', 'Soporte']); return; }
-        add('bot', hit.a, hit.wa ? { href: waLink(hit.wa), text: 'Abrir WhatsApp →' } : (hit.go ? { href: hit.go, text: 'Ir ahí →' } : null));
-        if (hit.go) setTimeout(function () { var el = $(hit.go); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }, 600);
-        setQuick(hit.q || []);
-      }, reduce ? 0 : 650);
+
+    /* ---- Asistente local (respaldo sin IA) ---- */
+    var findZone = function (t) {
+      var best = null;
+      ZONES.forEach(function (z) { var n = strip(z[0]); if (t.indexOf(n) > -1 && (!best || n.length > strip(best[0]).length)) best = z; });
+      return best;
     };
-    var ask = function (text) { add('me', text); reply(map[text] || text); };
+    var recommend = function (n, t) {
+      if (has(t, ['abuel', 'adulto mayor', 'tercera edad', 'mis padres', 'mi papa', 'mi mama'])) return 'Tercera Edad';
+      if (has(t, ['juega', 'gamer', 'gaming', 'free fire', 'fortnite', 'netflix', 'stream', 'teletrabajo', 'trabajo desde casa', 'zoom'])) return n && n <= 2 ? 'Básico' : 'Familiar';
+      if (n >= 4) return 'Familiar';
+      if (n === 3) return 'Básico';
+      if (n && n <= 2) return 'Personalizado';
+      return null;
+    };
+    var PRICE = { 'Personalizado': 10, 'Básico': 15, 'Tercera Edad': 18, 'Familiar': 20 };
+    var WHY = {
+      'Personalizado': 'es el más económico y alcanza para mensajes, redes y navegar.',
+      'Básico': 'cubre bien clases, tareas, redes y videos sin interrupciones.',
+      'Tercera Edad': 'tiene conexión garantizada y un soporte paciente y directo.',
+      'Familiar': 'aguanta streaming, juegos y videollamadas al mismo tiempo en varios dispositivos.'
+    };
+    var localReply = function (raw) {
+      var t = strip(raw), n = null, mm = t.match(/(\d+)\s*(personas|en casa|de familia|integrantes|miembros)|somos\s*(\d+)|vivimos\s*(\d+)/);
+      if (mm) n = +(mm[1] || mm[3] || mm[4]);
+      if (n) mem.people = n;
+      var z = findZone(t); if (z) mem.zone = z[0];
+
+      if (has(t, ['no tengo internet', 'sin internet', 'no funciona', 'no hay internet', 'lento', 'se cae', 'se va el internet', 'falla', 'no carga', 'no conecta']))
+        return { text: 'Lamento mucho el inconveniente. Prueba desconectar el router unos 30 segundos y vuelve a conectarlo; revisa también que sus luces estén encendidas. Si sigue igual, escribe a soporte con tu nombre y sector y te ayudamos enseguida.', link: { href: waLink('Hola TelTec Net, necesito soporte: me quedé sin internet. Mi nombre es ... y mi sector es ' + (mem.zone || '...') + '.'), text: 'Escribir a soporte →' }, q: ['Hablar con un asesor'] };
+      if (z && has(t, ['llega', 'cobertura', 'hay internet', 'tienen', 'vivo', 'sector', 'estoy en', 'soy de']) || (z && t.split(' ').length <= 4))
+        {
+          var known = mem.plan || recommend(mem.people, t);
+          if (known) { mem.plan = known; return { text: '¡Sí! Tenemos cobertura de fibra óptica en ' + z[0] + '. Con el Plan ' + known + ' ($' + PRICE[known] + '/mes) te instalamos en 24 a 48 horas hábiles. ¿Te paso con un asesor para coordinarlo?', link: { href: waLink('Hola TelTec Net, quiero el Plan ' + known + ' ($' + PRICE[known] + '/mes) en ' + z[0] + '.'), text: 'Contratar por WhatsApp →' }, q: ['Instalación', 'Ver planes'] }; }
+          return { text: '¡Sí! Tenemos cobertura de fibra óptica en ' + z[0] + ' (' + z[1].toLowerCase() + '). Instalamos en 24 a 48 horas hábiles. ¿Cuántas personas son en casa? Así te recomiendo el plan ideal.', q: ['Somos 2', 'Somos 4', 'Ver planes'] };
+        }
+      var rec = recommend(n || mem.people, t);
+      if (rec && (n || has(t, ['recomien', 'cual me conviene', 'que plan', 'cual plan', 'necesito']))) {
+        mem.plan = rec;
+        return { text: 'Te recomiendo el Plan ' + rec + ' ($' + PRICE[rec] + '/mes): ' + WHY[rec] + (mem.zone ? ' Y en ' + mem.zone + ' sí tenemos cobertura.' : ' ¿En qué sector vives?'), link: mem.zone ? { href: waLink('Hola TelTec Net, quiero el Plan ' + rec + ' ($' + PRICE[rec] + '/mes) en ' + mem.zone + '.'), text: 'Contratar por WhatsApp →' } : null, q: mem.zone ? ['Instalación', 'Hablar con un asesor'] : ['Cobertura', 'Hablar con un asesor'] };
+      }
+      if (has(t, ['mega', 'velocidad', 'mbps', 'cuanto baja', 'cuanto sube']))
+        return { text: 'La velocidad exacta depende de tu sector; un asesor te la confirma al momento por WhatsApp. Si me dices cuántos son en casa y para qué lo usan, te digo qué plan te conviene.', q: ['Somos 2', 'Somos 4', 'Hablar con un asesor'] };
+      if (has(t, ['precio', 'cuesta', 'costo', 'valor', 'tarifa', 'plan', 'cuanto es', 'cuanto vale', 'mensual']))
+        return { text: 'Estos son nuestros planes, todos con instalación incluida y sin contratos forzosos:\n• Personalizado — $10/mes\n• Básico — $15/mes\n• Tercera Edad — $18/mes\n• Familiar — $20/mes (el más popular)\n¿Cuántas personas son en casa?', q: ['Somos 2', 'Somos 4', 'Es para mis abuelos'] };
+      if (z || has(t, ['cobertura', 'llega', 'llegan', 'sector', 'zona', 'comunidad', 'donde estan']))
+        return { text: 'Llegamos a 20 sectores del Cañar, entre ellos Tambo, Ingapirca, Sisid, Zharo, Galuay y Cashaloma. ¿En qué sector vives? Si no está en la lista, hacemos una inspección técnica de tu punto exacto.', q: ['Tambo', 'Ingapirca', 'Otro sector'] };
+      if (has(t, ['otro sector', 'no esta', 'no aparece']))
+        return { text: 'Sin problema: escríbenos tu sector o dirección por WhatsApp y coordinamos una inspección técnica para ver si podemos llegar.', link: { href: waLink('Hola TelTec Net, ¿tienen cobertura en mi sector? Estoy en: ...'), text: 'Consultar mi sector →' }, q: ['Ver planes'] };
+      if (has(t, ['instal', 'cuando', 'demora', 'cuanto tarda', 'tiempo']))
+        return { text: 'Instalamos en 24 a 48 horas hábiles una vez confirmada la cobertura, y la instalación está incluida en todos los planes. ¿En qué sector vives?', q: ['Cobertura', 'Contratar ahora'] };
+      if (has(t, ['camara', 'alarma', 'seguridad', 'cierre', 'porton', 'domot', 'inteligente', 'software', 'sistema']))
+        return { text: 'Además de internet instalamos cámaras HD y 2K+ que ves desde el celular, alarmas con monitoreo 24/7, cierres eléctricos para portones, domótica y desarrollamos software a medida. ¿Qué te interesa cotizar?', link: { href: waLink('Hola TelTec Net, quiero cotizar: ' + raw), text: 'Cotizar por WhatsApp →' }, q: ['Cámaras', 'Alarmas', 'Hablar con un asesor'] };
+      if (has(t, ['pago', 'pagar', 'transferencia', 'deposito', 'factura']))
+        return { text: 'Para los métodos de pago y tu factura, un asesor te atiende directo por WhatsApp.', link: { href: waLink('Hola TelTec Net, ¿cuáles son los métodos de pago?'), text: 'Preguntar por WhatsApp →' } };
+      if (has(t, ['horario', 'oficina', 'direccion', 'donde quedan', 'ubicacion', 'atienden']))
+        return { text: 'Nuestra oficina está en la Av. 24 de Mayo 123, centro de Azogues. Atendemos de lunes a viernes de 8:00 a 18:00 y sábados de 8:00 a 14:00. Soporte técnico por WhatsApp 24/7: 098 451 7703.' };
+      if (has(t, ['contrat', 'quiero el', 'lo quiero', 'asesor', 'humano', 'persona', 'llamar', 'whatsapp']))
+        return { text: '¡Perfecto! Te paso con un asesor por WhatsApp para coordinar todo. También puedes llamar al 098 451 7703.', link: { href: waLink('Hola TelTec Net, quiero contratar' + (mem.plan ? ' el Plan ' + mem.plan : ' internet') + (mem.zone ? ' en ' + mem.zone : '') + '.'), text: 'Abrir WhatsApp →' } };
+      if (has(t, ['gracias', 'genial', 'excelente', 'ok', 'listo', 'perfecto']))
+        return { text: '¡Con gusto! Si necesitas algo más, aquí estoy.', q: ['Ver planes', 'Hablar con un asesor'] };
+      if (has(t, ['hola', 'buenas', 'buenos', 'saludos', 'que tal']))
+        return { text: saludo() + ', soy T&T, el asistente de TelTec Net. Te ayudo con planes, cobertura, instalación, soporte o seguridad. ¿Qué necesitas?', q: ['Ver planes', 'Cobertura', 'Tengo una falla'] };
+      return { text: 'No estoy seguro de haberte entendido. Puedo ayudarte con planes, cobertura en tu sector, instalación, soporte o seguridad; o si prefieres, te atiende un asesor.', link: { href: waLink('Hola TelTec Net, tengo una consulta: ' + raw), text: 'Preguntar por WhatsApp →' }, q: ['Ver planes', 'Cobertura', 'Hablar con un asesor'] };
+    };
+
+    /* ---- IA real ---- */
+    var askAI = function () {
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
+      return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }), signal: ctrl && ctrl.signal })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { if (!d.reply) throw new Error('sin respuesta'); return d.reply; })
+        .finally(function () { if (timer) clearTimeout(timer); });
+    };
+    var followUps = function (reply) {
+      var t = strip(reply);
+      if (has(t, ['wa.me', '098 451'])) return ['Ver planes', 'Cobertura'];
+      if (has(t, ['sector'])) return ['Tambo', 'Ingapirca', 'Otro sector'];
+      if (has(t, ['cuantas personas', 'cuantos son'])) return ['Somos 2', 'Somos 4', 'Es para mis abuelos'];
+      return ['Hablar con un asesor'];
+    };
+
+    var send = function (text) {
+      text = (text || '').trim(); if (!text || busy) return;
+      busy = true; quick.innerHTML = '';
+      add('me', text); history.push({ role: 'user', content: text });
+      var t = typing(), t0 = Date.now();
+      var finish = function (reply, link, q) {
+        var wait = Math.max(0, 450 - (Date.now() - t0));
+        setTimeout(function () {
+          t.remove(); add('bot', reply, link); history.push({ role: 'assistant', content: reply });
+          setQuick(q || []); busy = false; input.focus();
+        }, reduce ? 0 : wait);
+      };
+      var local = function () { var r = localReply(text); finish(r.text, r.link, r.q); };
+      if (!useAI) return local();
+      askAI().then(function (reply) { finish(reply, null, followUps(reply)); }).catch(function () { useAI = false; local(); });
+    };
+
     var open = function (o) {
       chat.hidden = !o; fab.setAttribute('aria-expanded', o ? 'true' : 'false'); hello.classList.remove('show');
-      if (o && !started) { started = true; add('bot', '¡Hola! Soy el asistente de TelTec Net. ¿En qué te ayudo?'); setQuick(['Ver planes', 'Cobertura', 'Instalación', 'Cámaras y seguridad', 'Hablar con un asesor']); }
+      if (o && !started) {
+        started = true;
+        var hi = saludo() + ', soy T&T, el asistente de TelTec Net. ¿En qué te puedo ayudar? Puedo recomendarte un plan, revisar si llegamos a tu sector o ayudarte con una falla.';
+        add('bot', hi); history.push({ role: 'assistant', content: hi });
+        setQuick(['¿Cuánto cuesta?', '¿Llegan a mi sector?', 'Tengo una falla', 'Cámaras de seguridad']);
+      }
       if (o) setTimeout(function () { input.focus(); }, 200);
     };
     fab.addEventListener('click', function () { open(chat.hidden); });
     $('#chatClose').addEventListener('click', function () { open(false); fab.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !chat.hidden) { open(false); fab.focus(); } });
-    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; ask(v); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); });
     setTimeout(function () { if (chat.hidden && !started) { hello.classList.add('show'); setTimeout(function () { hello.classList.remove('show'); }, 6000); } }, 9000);
   });
 })();

@@ -1,9 +1,14 @@
 {
-  // Sitio estático en Cloudflare Workers. La carpeta public/ la arma GitHub Actions.
+  // Sitio estático + asistente con IA en Cloudflare Workers.
+  // public/ la arma el comando de build de Cloudflare (Settings → Build).
   "name": "teltecnet",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
 }
