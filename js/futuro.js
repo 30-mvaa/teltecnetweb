@@ -63,7 +63,7 @@
     }, 2400);
   });
 
-  /* ---------- Red de fibra animada en el hero (canvas) ---------- */
+  /* ---------- Red de antenas animada en el hero (canvas) ---------- */
   safe('net', function () {
     var cv = $('#net'); if (!cv) return;
     var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, nodes = [], mouse = { x: -999, y: -999 }, visible = true;
@@ -240,7 +240,7 @@
       input.value = z[0]; close();
       radarFocus = ZONES.indexOf(z); $('#radarZone').textContent = z[0];
       out.className = 'cov-result ok';
-      out.innerHTML = '<h3>¡Sí llegamos a ' + z[0] + '!</h3><p>' + z[1] + ' · fibra óptica disponible · instalación en 24–48 h.</p>';
+      out.innerHTML = '<h3>¡Sí llegamos a ' + z[0] + '!</h3><p>' + z[1] + ' · señal disponible · instalación en 24–48 h.</p>';
       var a = document.createElement('a'); a.className = 'btn btn-lime'; a.target = '_blank'; a.rel = 'noopener';
       a.href = waLink('Hola TelTec Net, quiero contratar internet en ' + z[0] + '.'); a.textContent = 'Quiero instalarlo';
       out.appendChild(a);
@@ -303,7 +303,7 @@
           var x = sx(z[2]), y = sy(z[3]), on = i === radarFocus;
           ctx.strokeStyle = on ? 'rgba(155,226,74,.9)' : 'rgba(43,168,240,.28)'; ctx.lineWidth = on ? 2 : 1;
           ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(x, y); ctx.stroke();
-          // paquete de datos viajando por la fibra
+          // paquete de datos viajando por la red
           if (!reduce) { var k = (time * 0.5 + i * 0.13) % 1; ctx.fillStyle = on ? '#9BE24A' : 'rgba(150,210,255,.8)'; ctx.beginPath(); ctx.arc(hx + (x - hx) * k, hy + (y - hy) * k, on ? 3 : 1.8, 0, 6.283); ctx.fill(); }
         });
         ZONES.forEach(function (z, i) {
@@ -399,8 +399,8 @@
       if (z && has(t, ['llega', 'cobertura', 'hay internet', 'tienen', 'vivo', 'sector', 'estoy en', 'soy de']) || (z && t.split(' ').length <= 4))
         {
           var known = mem.plan || recommend(mem.people, t);
-          if (known) { mem.plan = known; return { text: '¡Sí! Tenemos cobertura de fibra óptica en ' + z[0] + '. Con el Plan ' + known + ' ($' + PRICE[known] + '/mes) te instalamos en 24 a 48 horas hábiles. ¿Te paso con un asesor para coordinarlo?', link: { href: waLink('Hola TelTec Net, quiero el Plan ' + known + ' ($' + PRICE[known] + '/mes) en ' + z[0] + '.'), text: 'Contratar por WhatsApp →' }, q: ['Instalación', 'Ver planes'] }; }
-          return { text: '¡Sí! Tenemos cobertura de fibra óptica en ' + z[0] + ' (' + z[1].toLowerCase() + '). Instalamos en 24 a 48 horas hábiles. ¿Cuántas personas son en casa? Así te recomiendo el plan ideal.', q: ['Somos 2', 'Somos 4', 'Ver planes'] };
+          if (known) { mem.plan = known; return { text: '¡Sí! Tenemos cobertura de internet inalámbrico en ' + z[0] + '. Con el Plan ' + known + ' ($' + PRICE[known] + '/mes) te instalamos en 24 a 48 horas hábiles. ¿Te paso con un asesor para coordinarlo?', link: { href: waLink('Hola TelTec Net, quiero el Plan ' + known + ' ($' + PRICE[known] + '/mes) en ' + z[0] + '.'), text: 'Contratar por WhatsApp →' }, q: ['Instalación', 'Ver planes'] }; }
+          return { text: '¡Sí! Tenemos cobertura de internet inalámbrico en ' + z[0] + ' (' + z[1].toLowerCase() + '). Instalamos en 24 a 48 horas hábiles. ¿Cuántas personas son en casa? Así te recomiendo el plan ideal.', q: ['Somos 2', 'Somos 4', 'Ver planes'] };
         }
       var rec = recommend(n || mem.people, t);
       if (rec && (n || has(t, ['recomien', 'cual me conviene', 'que plan', 'cual plan', 'necesito']))) {
