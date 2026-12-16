@@ -17,11 +17,59 @@
   /* ---------- Básicos: año, redes, login, menú, cabecera ---------- */
   safe('basics', function () {
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var real = function (u) { return u && u !== '#'; };
+    // Redes y "Ingresar": si no hay enlace todavía, no se muestran (nada de botones que no llevan a ningún lado)
     $$('[data-social]').forEach(function (a) {
       var url = cfg.social && cfg.social[a.dataset.social];
-      if (url && url !== '#') { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+      if (real(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.remove();
     });
-    $$('[data-login]').forEach(function (a) { if (cfg.loginUrl && cfg.loginUrl !== '#') a.href = cfg.loginUrl; });
+    $$('[data-login]').forEach(function (a) { if (real(cfg.loginUrl)) a.href = cfg.loginUrl; else a.remove(); });
+    // Métodos de pago
+    if (cfg.pagos && $('#faqPagos')) $('#faqPagos').textContent = cfg.pagos;
+  });
+
+  /* ---------- Franja de promoción (se cierra y no vuelve a salir en esta visita) ---------- */
+  safe('promo', function () {
+    var bar = $('#promo'), p = cfg.promo || {};
+    if (!bar || !p.text) return;
+    try { if (sessionStorage.getItem('promoClosed') === p.text) return; } catch (e) {}
+    var t = $('#promoText'); t.textContent = p.text; t.href = p.link || '#planes';
+    bar.hidden = false; document.body.classList.add('has-promo');
+    $('#promoClose').addEventListener('click', function () {
+      bar.hidden = true; document.body.classList.remove('has-promo');
+      try { sessionStorage.setItem('promoClosed', p.text); } catch (e) {}
+    });
+  });
+
+  /* ---------- Fotos reales y testimonios (desde config.js) ---------- */
+  safe('content', function () {
+    var fotos = (cfg.fotos || []).filter(function (f) { return f && f.src; });
+    if (fotos.length && $('#gallery')) {
+      fotos.forEach(function (f) {
+        var fig = document.createElement('figure'), img = document.createElement('img');
+        img.src = f.src; img.alt = f.texto || 'Instalación de TelTec Net'; img.loading = 'lazy';
+        fig.appendChild(img);
+        if (f.texto) { var c = document.createElement('figcaption'); c.textContent = f.texto; fig.appendChild(c); }
+        $('#gallery').appendChild(fig);
+      });
+      $('#trabajo').hidden = false;
+    }
+    var tes = (cfg.testimonios || []).filter(function (t) { return t && t.nombre && t.texto; });
+    if (tes.length && $('#track')) {
+      tes.forEach(function (t) {
+        var ini = t.nombre.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+        var fig = document.createElement('figure'); fig.className = 'quote';
+        fig.innerHTML = '<blockquote></blockquote><figcaption><span class="av"></span><span><strong></strong><span class="where"></span></span></figcaption>';
+        $('blockquote', fig).textContent = '“' + t.texto + '”';
+        $('.av', fig).textContent = ini; $('strong', fig).textContent = t.nombre; $('.where', fig).textContent = t.lugar || '';
+        $('#track').appendChild(fig);
+      });
+      $('#testimonios').hidden = false;
+    }
+  });
+
+  /* ---------- Menú y cabecera ---------- */
+  safe('nav', function () {
     var nav = $('#nav'), btn = $('#menuBtn');
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
@@ -97,69 +145,6 @@
     draw();
   });
 
-  /* ---------- SECUENCIA DE IMÁGENES (el truco de Apple) ----------
-     1. Se precargan N cuadros (f000…f119).
-     2. La sección mide 480vh y su contenido es sticky: queda fijo mientras haces scroll.
-     3. El avance del scroll dentro de la sección (0→1) elige el cuadro: 0° → 360°.
-     4. Se dibuja en <canvas> con interpolación suave en requestAnimationFrame. */
-  safe('sequence', function () {
-    var section = $('#mascota'), canvas = $('#seqCanvas'); if (!section || !canvas) return;
-    var ctx = canvas.getContext('2d');
-    var F = cfg.frames || { path: 'frames/mascota/f', count: 120, ext: '.webp' };
-    var N = F.count, imgs = new Array(N), loaded = 0, current = 0, target = 0, lastDrawn = -1;
-    var loader = $('#seqLoader'), bar = $('#seqBar'), deg = $('#seqDeg'), big = $('#seqText');
-    var cards = $$('.seq-card', section);
-    var src = function (i) { return F.path + String(i).padStart(3, '0') + F.ext; };
-
-    var sizeCanvas = function () {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
-      canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); lastDrawn = -1; draw(true);
-    };
-    var nearestLoaded = function (i) {
-      for (var d = 0; d < N; d++) { var a = (i + d) % N, b = (i - d + N) % N; if (imgs[a] && imgs[a].ok) return a; if (imgs[b] && imgs[b].ok) return b; }
-      return -1;
-    };
-    var draw = function (force) {
-      var i = nearestLoaded(Math.round(current) % N);
-      if (i < 0 || (i === lastDrawn && !force)) return;
-      var img = imgs[i], cw = canvas.width, ch = canvas.height, s = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
-      var w = img.naturalWidth * s, h = img.naturalHeight * s;
-      ctx.clearRect(0, 0, cw, ch); ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h); lastDrawn = i;
-    };
-    // Carga: primero cada 8º cuadro (giro "grueso" disponible enseguida), luego el resto.
-    var order = [];
-    for (var k = 0; k < N; k += 8) order.push(k);
-    for (k = 0; k < N; k++) if (k % 8) order.push(k);
-    order.forEach(function (i) {
-      var im = new Image(); im.decoding = 'async';
-      im.onload = function () { im.ok = true; loaded++; if (loader) { loader.textContent = 'Cargando ' + Math.round(loaded / N * 100) + '%'; if (loaded === N) loader.style.opacity = 0; } if (i === 0 || lastDrawn < 0) draw(true); };
-      im.onerror = function () { loaded++; };
-      im.src = src(i); imgs[i] = im;
-    });
-
-    var progress = function () {
-      var r = section.getBoundingClientRect(), total = section.offsetHeight - window.innerHeight;
-      return clamp(-r.top / total, 0, 1);
-    };
-    var update = function () {
-      var p = progress();
-      target = p * (N - 1);
-      if (bar) bar.style.height = (p * 100) + '%';
-      if (deg) deg.textContent = Math.round(p * 360) + '°';
-      if (big) big.style.transform = 'translateX(' + ((0.5 - p) * 30) + 'vw)';
-      cards.forEach(function (c) { var on = p >= +c.dataset.from && p < +c.dataset.to; c.classList.toggle('on', on); });
-    };
-    var loop = function () {
-      current += (target - current) * (reduce ? 1 : 0.18);
-      if (Math.abs(target - current) < 0.01) current = target;
-      draw(false);
-      requestAnimationFrame(loop);
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', function () { sizeCanvas(); update(); });
-    sizeCanvas(); update(); loop();
-  });
-
   /* ---------- Aparición al hacer scroll + contadores ---------- */
   safe('reveal', function () {
     var io = new IntersectionObserver(function (entries) {
@@ -181,9 +166,9 @@
 
   /* ---------- Recomendador de plan ---------- */
   safe('recommender', function () {
-    var people = $('#people'), devices = $('#devices'), uses = $$('.use[data-use]'), senior = $('#senior');
+    var people = $('#people'), devices = $('#devices'), uses = $$('.use[data-use]'), senior = $('#senior'), disab = $('#disability');
     var PLANS = {
-      personalizado: { name: 'Plan Personalizado', price: 10, why: 'Para uso ligero: mensajes, redes y navegación de una o dos personas.' },
+      personalizado: { name: 'Plan Personalizado', price: 10, why: 'Nuestro plan de inclusión, exclusivo para personas con discapacidad. Un asesor te indica los requisitos.' },
       basico: { name: 'Plan Básico', price: 15, why: 'Ideal para navegar, redes sociales, clases y tareas sin interrupciones.' },
       tercera: { name: 'Plan Tercera Edad', price: 18, why: 'Conexión garantizada y soporte paciente para que tus mayores estén siempre en contacto.' },
       familiar: { name: 'Plan Familiar', price: 20, why: 'Varias personas en streaming, juegos y videollamadas al mismo tiempo, sin que se ponga lento.' }
@@ -195,17 +180,21 @@
       var chosen = uses.filter(function (u) { return u.getAttribute('aria-pressed') === 'true'; });
       var w = chosen.reduce(function (s, u) { return s + (+u.dataset.w); }, 0);
       var score = (+people.value) * 1.4 + (+devices.value) * 0.6 + w * 1.5;
-      var key = score < 7 ? 'personalizado' : score < 14 ? 'basico' : 'familiar';
-      if (senior.getAttribute('aria-pressed') === 'true' && key !== 'familiar') key = 'tercera';
+      // El plan de $10 es solo para personas con discapacidad: nunca se recomienda por "uso ligero".
+      var key = score < 14 ? 'basico' : 'familiar';
+      var isOn = function (b) { return b && b.getAttribute('aria-pressed') === 'true'; };
+      if (isOn(senior) && key !== 'familiar') key = 'tercera';
+      if (isOn(disab) && key !== 'familiar') key = 'personalizado';
       var p = PLANS[key];
-      $('#recoName').textContent = p.name; $('#recoPrice').textContent = '$' + p.price; $('#recoWhy').textContent = p.why;
+      $('#recoName').textContent = p.name; $('#recoPrice').textContent = '$' + p.price;
+      $('#recoWhy').textContent = (key === 'familiar' && isOn(disab)) ? p.why + ' Si solo necesitan lo básico, pregunta por nuestro plan de $10 para personas con discapacidad.' : p.why;
       $('#recoMeter').style.width = clamp(score / 26 * 100, 12, 100) + '%';
-      var resumen = 'Hola TelTec Net, me interesa el ' + p.name + ' ($' + p.price + '/mes). Somos ' + people.value + ' personas con ' + devices.value + ' dispositivos' + (chosen.length ? ' y lo usamos para: ' + chosen.map(function (u) { return u.textContent.toLowerCase(); }).join(', ') : '') + '.';
+      var resumen = 'Hola TelTec Net, me interesa el ' + p.name + ' ($' + p.price + '/mes)' + (key === 'personalizado' ? ' para una persona con discapacidad' : '') + '. Somos ' + people.value + ' personas con ' + devices.value + ' dispositivos' + (chosen.length ? ' y lo usamos para: ' + chosen.map(function (u) { return u.textContent.toLowerCase(); }).join(', ') : '') + '.';
       $('#recoCta').href = waLink(resumen);
       $$('.plan').forEach(function (c) { c.classList.toggle('best', c.dataset.plan === key); });
     };
     [people, devices].forEach(function (r) { r.addEventListener('input', calc); });
-    uses.concat([senior]).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); calc(); }); });
+    uses.concat([senior, disab].filter(Boolean)).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); calc(); }); });
     calc();
   });
 
@@ -244,6 +233,7 @@
       var a = document.createElement('a'); a.className = 'btn btn-lime'; a.target = '_blank'; a.rel = 'noopener';
       a.href = waLink('Hola TelTec Net, quiero contratar internet en ' + z[0] + '.'); a.textContent = 'Quiero instalarlo';
       out.appendChild(a);
+      var mo = $('#mapOpen'); if (mo) { mo.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(z[0] + ', Cañar, Ecuador'); mo.textContent = 'Ver ' + z[0] + ' en Google Maps ↗'; }
     };
     var notFound = function (text) {
       out.className = 'cov-result maybe';
@@ -277,6 +267,22 @@
       input.setAttribute('aria-activedescendant', active >= 0 ? 'opt' + active : '');
     });
     input.addEventListener('blur', function () { setTimeout(close, 120); });
+  });
+
+  /* ---------- Pestañas: esquema de la red / mapa real (el mapa se carga solo al abrirlo) ---------- */
+  safe('mapTabs', function () {
+    var tabs = [$('#tabRed'), $('#tabMapa')], panes = [$('#radarPane'), $('#mapPane')], frame = $('#mapFrame');
+    if (!tabs[0] || !tabs[1]) return;
+    var show = function (i) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; panes[k].hidden = k !== i; });
+      if (i === 1 && frame && !frame.src) frame.src = frame.dataset.src;
+      window.dispatchEvent(new Event('resize'));
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); var j = 1 - i; show(j); tabs[j].focus(); } });
+    });
+    show(0);
   });
 
   safe('radar', function () {
@@ -374,16 +380,16 @@
       return best;
     };
     var recommend = function (n, t) {
+      if (has(t, ['discapacidad', 'discapacitad', 'conadis', 'silla de ruedas', 'sordo', 'ciego', 'no vidente', 'autismo', 'sindrome de down'])) return 'Personalizado';
       if (has(t, ['abuel', 'adulto mayor', 'tercera edad', 'mis padres', 'mi papa', 'mi mama'])) return 'Tercera Edad';
       if (has(t, ['juega', 'gamer', 'gaming', 'free fire', 'fortnite', 'netflix', 'stream', 'teletrabajo', 'trabajo desde casa', 'zoom'])) return n && n <= 2 ? 'Básico' : 'Familiar';
       if (n >= 4) return 'Familiar';
-      if (n === 3) return 'Básico';
-      if (n && n <= 2) return 'Personalizado';
+      if (n && n <= 3) return 'Básico';
       return null;
     };
     var PRICE = { 'Personalizado': 10, 'Básico': 15, 'Tercera Edad': 18, 'Familiar': 20 };
     var WHY = {
-      'Personalizado': 'es el más económico y alcanza para mensajes, redes y navegar.',
+      'Personalizado': 'es nuestro plan de inclusión, exclusivo para personas con discapacidad; un asesor te indica los requisitos.',
       'Básico': 'cubre bien clases, tareas, redes y videos sin interrupciones.',
       'Tercera Edad': 'tiene conexión garantizada y un soporte paciente y directo.',
       'Familiar': 'aguanta streaming, juegos y videollamadas al mismo tiempo en varios dispositivos.'
@@ -403,14 +409,16 @@
           return { text: '¡Sí! Tenemos cobertura de internet inalámbrico en ' + z[0] + ' (' + z[1].toLowerCase() + '). Instalamos en 24 a 48 horas hábiles. ¿Cuántas personas son en casa? Así te recomiendo el plan ideal.', q: ['Somos 2', 'Somos 4', 'Ver planes'] };
         }
       var rec = recommend(n || mem.people, t);
-      if (rec && (n || has(t, ['recomien', 'cual me conviene', 'que plan', 'cual plan', 'necesito']))) {
+      if (rec && (n || rec === 'Personalizado' || has(t, ['recomien', 'cual me conviene', 'que plan', 'cual plan', 'necesito']))) {
         mem.plan = rec;
         return { text: 'Te recomiendo el Plan ' + rec + ' ($' + PRICE[rec] + '/mes): ' + WHY[rec] + (mem.zone ? ' Y en ' + mem.zone + ' sí tenemos cobertura.' : ' ¿En qué sector vives?'), link: mem.zone ? { href: waLink('Hola TelTec Net, quiero el Plan ' + rec + ' ($' + PRICE[rec] + '/mes) en ' + mem.zone + '.'), text: 'Contratar por WhatsApp →' } : null, q: mem.zone ? ['Instalación', 'Hablar con un asesor'] : ['Cobertura', 'Hablar con un asesor'] };
       }
       if (has(t, ['mega', 'velocidad', 'mbps', 'cuanto baja', 'cuanto sube']))
         return { text: 'La velocidad exacta depende de tu sector; un asesor te la confirma al momento por WhatsApp. Si me dices cuántos son en casa y para qué lo usan, te digo qué plan te conviene.', q: ['Somos 2', 'Somos 4', 'Hablar con un asesor'] };
       if (has(t, ['precio', 'cuesta', 'costo', 'valor', 'tarifa', 'plan', 'cuanto es', 'cuanto vale', 'mensual']))
-        return { text: 'Estos son nuestros planes, todos con instalación incluida y sin contratos forzosos:\n• Personalizado — $10/mes\n• Básico — $15/mes\n• Tercera Edad — $18/mes\n• Familiar — $20/mes (el más popular)\n¿Cuántas personas son en casa?', q: ['Somos 2', 'Somos 4', 'Es para mis abuelos'] };
+        return { text: 'Estos son nuestros planes, todos con instalación incluida y sin contratos forzosos:\n• Básico — $15/mes\n• Personalizado — $10/mes (exclusivo para personas con discapacidad)\n• Tercera Edad — $18/mes\n• Familiar — $20/mes (el más popular)\n¿Cuántas personas son en casa?', q: ['Somos 2', 'Somos 4', 'Es para mis abuelos'] };
+      if (has(t, ['fibra', 'cable', 'como funciona', 'como llega', 'antena', 'inalambric']))
+        return { text: 'Nuestro servicio es internet inalámbrico por antenas, no fibra óptica: la señal llega por el aire desde nuestras torres hasta una antena que instalamos en tu techo, y un router la reparte por WiFi en tu casa. Así llegamos a comunidades donde el cable no llega. ¿En qué sector vives?', q: ['Tambo', 'Ingapirca', 'Otro sector'] };
       if (z || has(t, ['cobertura', 'llega', 'llegan', 'sector', 'zona', 'comunidad', 'donde estan']))
         return { text: 'Llegamos a 20 sectores del Cañar, entre ellos Tambo, Ingapirca, Sisid, Zharo, Galuay y Cashaloma. ¿En qué sector vives? Si no está en la lista, hacemos una inspección técnica de tu punto exacto.', q: ['Tambo', 'Ingapirca', 'Otro sector'] };
       if (has(t, ['otro sector', 'no esta', 'no aparece']))

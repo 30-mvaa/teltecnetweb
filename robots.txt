@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://teltecnet.tatstudio.workers.dev/sitemap.xml
