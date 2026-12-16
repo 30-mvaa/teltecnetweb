@@ -4,289 +4,293 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TelTec Net — Internet de fibra óptica en Cañar</title>
-<meta name="description" content="Internet de alta velocidad por fibra óptica para hogares y negocios en la provincia del Cañar. Planes desde $10, instalación en 24–48 h y soporte local 24/7.">
-<meta property="og:title" content="TelTec Net — Internet de fibra óptica en Cañar">
-<meta property="og:description" content="Internet de alta velocidad por fibra óptica para hogares y negocios en la provincia del Cañar. Planes desde $10, instalación en 24–48 h y soporte local 24/7.">
-<meta property="og:image" content="img/logo-teltec.webp">
-<meta name="theme-color" content="#0B1624">
+<meta name="description" content="Fibra óptica de alta velocidad en la provincia del Cañar. Planes desde $10, instalación en 24–48 h, soporte local 24/7, cámaras y seguridad.">
+<meta property="og:title" content="TelTec Net — Internet que sí llega a tu comunidad">
+<meta property="og:description" content="Fibra óptica en el Cañar desde $10/mes. Instalación en 24–48 h.">
+<meta property="og:image" content="frames/mascota/f000.webp">
+<meta name="theme-color" content="#040B17">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "TelTec Net", "description": "Internet de fibra óptica de alta velocidad en la provincia del Cañar, Ecuador.", "telephone": "+593984517703", "email": "info@teltecnet.com", "address": {"@type": "PostalAddress", "streetAddress": "Av. 24 de Mayo 123", "addressLocality": "Azogues", "addressRegion": "Cañar", "addressCountry": "EC"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-14:00"], "areaServed": "Provincia del Cañar"}</script>
+<link rel="preload" as="image" href="frames/mascota/f000.webp">
+<link rel="stylesheet" href="css/futuro.css">
 </head>
 <body>
-<a class="sr-only" href="#inicio">Saltar al contenido</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="#inicio"><img src="img/logo-teltec.webp" alt="TelTec Net" width="120" height="46"></a>
-    <nav class="nav" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#cobertura">Cobertura</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a href="3d.html">Experiencia 3D</a></nav>
-    <div class="header-actions"><a class="btn btn-ghost btn-sm" href="#" data-login>Ingresar</a><a class="btn btn-accent btn-sm" href="https://wa.me/593984517703" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="TelTec Net, inicio"><img src="img/logo-teltec.webp" alt="TelTec Net" width="104" height="40"></a>
+  <nav class="nav-links" id="navLinks" aria-label="Principal">
+    <a href="#mascota">Conócenos</a>
+    <a href="#recomendador">¿Qué plan?</a>
+    <a href="#planes">Planes</a>
+    <a href="#cobertura">Cobertura</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#faq">Preguntas</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost btn-sm" href="#" data-login>Ingresar</a>
+    <a class="btn btn-lime btn-sm magnetic" href="https://wa.me/593984517703" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main>
-<section id="inicio" class="hero">
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="hero-copy">
-      <span class="pill">FIBRA ÓPTICA · PROVINCIA DEL CAÑAR</span>
-      <h1>Internet que sí llega a tu comunidad.</h1>
-      <p>Fibra óptica de alta velocidad para hogares y negocios en zonas rurales y centros urbanos del Cañar. Sin caídas, sin letras pequeñas y con soporte local de verdad.</p>
-      <div class="cta-row">
-        <a class="btn btn-accent" href="#planes">Ver planes desde $10</a>
-        <a class="btn btn-ghost" href="https://wa.me/593984517703" target="_blank" rel="noopener">Hablar con un asesor</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>99.9%</b><span>Uptime</span></div>
-        <div class="stat"><b>100+</b><span>Clientes</span></div>
-        <div class="stat"><b>24/7</b><span>Soporte local</span></div>
-        <div class="stat"><b>24–48h</b><span>Instalación</span></div>
+    <div>
+      <span class="eyebrow pill"><span class="live-dot"></span>Red activa · Provincia del Cañar</span>
+      <h1>
+        <span class="line"><span>Internet que</span></span>
+        <span class="line"><span>sí <span class="hl">llega</span> a tu</span></span>
+        <span class="line"><span class="typed" id="typed">comunidad</span></span>
+      </h1>
+      <p class="hero-sub">Fibra óptica de alta velocidad para hogares y negocios en zonas rurales y urbanas del Cañar. Instalación en 24–48 horas, sin contratos forzosos y con soporte local de verdad.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-lime magnetic" href="#recomendador">Encuentra tu plan
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost magnetic" href="#cobertura">¿Llega a mi sector?</a>
       </div>
     </div>
-    <div class="netcard">
-      <div class="netcard-top"><span>Red troncal · Cañar</span><span class="online"><span class="dot"></span>ONLINE</span></div>
-      <svg viewBox="0 0 440 330" role="img" aria-label="Mapa esquemático de la red de fibra de TelTec Net uniendo Tambo, Ingapirca, Sisid, Zharo, Galuay y Cashaloma">
-        <g stroke="#1E3A4F" stroke-width="1" fill="none"><path d="M0 60h440M0 140h440M0 220h440M0 300h440M80 0v330M200 0v330M320 0v330"/></g>
-        <g stroke="#1FD17A" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M210 170 L110 90"/><path d="M210 170 L330 80"/><path d="M210 170 L360 210"/><path d="M210 170 L250 280"/><path d="M210 170 L90 240"/></g>
-        <g stroke="#2E8F67" stroke-width="1.4" fill="none" stroke-dasharray="4 5"><path d="M110 90 L50 40"/><path d="M110 90 L160 30"/><path d="M330 80 L400 40"/><path d="M360 210 L420 270"/><path d="M90 240 L40 300"/><path d="M250 280 L320 310"/></g>
-        <circle cx="210" cy="170" r="14" fill="#1FD17A"/><circle cx="210" cy="170" r="26" fill="none" stroke="#1FD17A" stroke-opacity="0.35"/>
-        <g fill="#0B1624" stroke="#1FD17A" stroke-width="2.5"><circle cx="110" cy="90" r="7"/><circle cx="330" cy="80" r="7"/><circle cx="360" cy="210" r="7"/><circle cx="250" cy="280" r="7"/><circle cx="90" cy="240" r="7"/></g>
-        <g fill="#2E8F67"><circle cx="50" cy="40" r="4"/><circle cx="160" cy="30" r="4"/><circle cx="400" cy="40" r="4"/><circle cx="420" cy="270" r="4"/><circle cx="40" cy="300" r="4"/><circle cx="320" cy="310" r="4"/></g>
-        <g font-family="Inter, sans-serif" font-size="12" fill="#C9D4DD"><text x="210" y="134" text-anchor="middle" font-weight="600" fill="#fff">Tambo</text><text x="98" y="112" text-anchor="end">Ingapirca</text><text x="330" y="66" text-anchor="middle">Sisid</text><text x="372" y="198">Zharo</text><text x="264" y="284">Galuay</text><text x="90" y="226" text-anchor="middle">Cashaloma</text></g>
-      </svg>
-      <div class="mini-stats"><div><small>Sectores</small><b>20</b></div><div><small>Cobertura</small><b>Provincial</b></div><div><small>Contratos</small><b>Sin ataduras</b></div></div>
+    <div class="hero-visual">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="orbit o2" aria-hidden="true"></div>
+      <img src="frames/mascota/f000.webp" alt="Mascota de TelTec Net: un alien verde con casco, audífonos y una cámara de seguridad" width="720" height="720">
+      <div class="chip-float c1"><b>99.9%</b>Uptime</div>
+      <div class="chip-float c2"><b>desde $10</b>al mes</div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span class="mouse"></span>Haz scroll</div>
+</section>
+
+<!-- SECUENCIA DE IMÁGENES CON SCROLL -->
+<section class="seq" id="mascota" aria-label="Conoce a la mascota de TelTec Net">
+  <div class="seq-sticky">
+    <div class="seq-bigtext" id="seqText" aria-hidden="true">T&amp;T</div>
+    <div class="seq-glow" aria-hidden="true"></div>
+    <div class="seq-floor" aria-hidden="true"></div>
+    <canvas id="seqCanvas" role="img" aria-label="La mascota de TelTec Net gira 360 grados mientras haces scroll"></canvas>
+    <div class="seq-card l" data-from="0.06" data-to="0.28"><div class="n">01 · VELOCIDAD</div><h3>Fibra hasta tu casa</h3><p>Conexión estable para estudiar, trabajar y jugar al mismo tiempo, sin caídas.</p></div>
+    <div class="seq-card r" data-from="0.30" data-to="0.52"><div class="n">02 · SOPORTE</div><h3>Te atendemos 24/7</h3><p>Técnicos de tu zona, monitoreo constante y respuesta por WhatsApp.</p></div>
+    <div class="seq-card l2" data-from="0.54" data-to="0.76"><div class="n">03 · SEGURIDAD</div><h3>Cámaras y alarmas</h3><p>Videovigilancia HD que ves desde el celular, alarmas y cierres eléctricos.</p></div>
+    <div class="seq-card r2" data-from="0.78" data-to="1.01"><div class="n">04 · RAPIDEZ</div><h3>Instalado en 24–48 h</h3><p>Validamos tu sector y te conectamos en uno o dos días hábiles.</p></div>
+    <div class="seq-progress" aria-hidden="true"><i id="seqBar"></i></div>
+    <div class="seq-deg" aria-hidden="true"><b id="seqDeg">0°</b> · gira con el scroll</div>
+    <div class="seq-loader" id="seqLoader">Cargando 0%</div>
+  </div>
+</section>
+
+<!-- CIFRAS -->
+<section class="section" style="padding-top:60px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="100" data-suffix="+">0</b><span>Clientes conectados</span></div>
+      <div class="stat"><b data-count="20">0</b><span>Sectores con cobertura</span></div>
+      <div class="stat"><b data-count="99.9" data-suffix="%" data-dec="1">0</b><span>Uptime de la red</span></div>
+      <div class="stat"><b data-count="24" data-suffix="/7">0</b><span>Soporte local</span></div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- RECOMENDADOR -->
+<section class="section" id="recomendador">
   <div class="wrap">
-    <div class="head-row">
-      <h2 class="title" style="max-width:560px">Más que internet: una conexión en la que puedes confiar.</h2>
-      <p class="lead">Nuestra garantía de servicio se resume en tres compromisos que cumplimos con cada cliente.</p>
+    <div class="head reveal">
+      <h2>¿Qué plan necesitas? <span class="hl">Te lo decimos en 10 segundos.</span></h2>
+      <p>Mueve los controles y elige cómo usas internet. Te recomendamos el plan exacto, sin pagar de más.</p>
     </div>
-    <div class="grid-auto">
-      <article class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="tag">24–48 H HÁBILES</div><h3>Instalación express</h3><p>Validamos tu sector y dejamos tu servicio funcionando en uno o dos días hábiles.</p></article>
-      <article class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><div class="tag">SOPORTE 24/7</div><h3>Atención local, sin robots</h3><p>Técnicos de la zona y monitoreo constante para que nunca te quedes sin conexión.</p></article>
-      <article class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div class="tag">TRANSPARENCIA TOTAL</div><h3>Sin contratos forzosos</h3><p>Confiamos en la calidad del servicio: te quedas porque quieres, no por una cláusula.</p></article>
+    <div class="reco reveal">
+      <div class="panel">
+        <div class="field">
+          <label for="people">Personas en casa <output id="peopleOut">3</output></label>
+          <input type="range" id="people" min="1" max="8" value="3">
+        </div>
+        <div class="field">
+          <label for="devices">Dispositivos conectados <output id="devicesOut">5</output></label>
+          <input type="range" id="devices" min="1" max="20" value="5">
+        </div>
+        <div class="field">
+          <div class="lbl" id="usesLbl">¿Para qué lo usan?</div>
+          <div class="uses" role="group" aria-labelledby="usesLbl">
+            <button type="button" class="use" data-use="redes" data-w="1" aria-pressed="true">Redes y WhatsApp</button>
+            <button type="button" class="use" data-use="clases" data-w="2" aria-pressed="false">Clases virtuales</button>
+            <button type="button" class="use" data-use="tele" data-w="2" aria-pressed="false">Teletrabajo</button>
+            <button type="button" class="use" data-use="stream" data-w="3" aria-pressed="false">Streaming / TV</button>
+            <button type="button" class="use" data-use="gaming" data-w="4" aria-pressed="false">Juegos en línea</button>
+            <button type="button" class="use" data-use="camaras" data-w="2" aria-pressed="false">Cámaras de seguridad</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="lbl" id="seniorLbl">¿Es para un adulto mayor?</div>
+          <div class="uses" role="group" aria-labelledby="seniorLbl">
+            <button type="button" class="use" id="senior" aria-pressed="false">Sí, para mis padres o abuelos</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel result" aria-live="polite">
+        <span class="tag">TU PLAN IDEAL</span>
+        <h3 id="recoName">Plan Básico</h3>
+        <div class="price"><span id="recoPrice">$15</span><small>/mes</small></div>
+        <div>
+          <div class="meter" aria-hidden="true"><i id="recoMeter"></i></div>
+        </div>
+        <p class="why" id="recoWhy">Ideal para navegar, redes sociales y tareas.</p>
+        <a class="btn btn-lime magnetic" id="recoCta" href="https://wa.me/593984517703" target="_blank" rel="noopener">Lo quiero
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="planes" class="section" style="padding-top:40px">
+<!-- PLANES -->
+<section class="section" id="planes" style="padding-top:40px">
   <div class="wrap">
-    <div class="center">
-      <span class="eyebrow">Tarifas claras</span>
-      <h2 class="title">Elige la potencia ideal</h2>
-      <p class="lead">Instalación incluida en todos los planes. Sin letras pequeñas, solo la mejor velocidad del Cañar.</p>
+    <div class="head reveal">
+      <h2>Planes claros, instalación incluida.</h2>
+      <p>Sin letras pequeñas ni contratos forzosos. Te quedas porque te gusta el servicio.</p>
     </div>
-    <div class="plans">
-      <article class="plan">
-        
-        <div class="tag">RESIDENCIAL</div>
-        <h3>Plan Personalizado</h3>
-        <p class="desc">Flexible y accesible, adaptado a tus necesidades diarias.</p>
-        <div class="price"><b>$10</b><span>/mes</span></div>
-        <div class="speed">Velocidad que se adapta a ti</div>
-        <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalación incluida</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soporte técnico</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WiFi amplio</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Conexión estable por fibra</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin contratos forzosos</li></ul>
-        <a class="btn btn-dark" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Personalizado%20de%20%2410/mes." target="_blank" rel="noopener">Contratar ahora</a>
+    <div class="plans reveal" id="plansGrid">
+      <article class="plan" data-plan="personalizado">
+        <span class="tag">RESIDENCIAL</span><h3>Personalizado</h3>
+        <div class="price">$10<small>/mes</small></div>
+        <ul><li>Instalación incluida</li><li>Soporte técnico</li><li>WiFi amplio</li><li>Sin contratos forzosos</li></ul>
+        <a class="btn btn-ghost" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Personalizado%20de%20%2410%2Fmes." target="_blank" rel="noopener">Contratar</a>
       </article>
-      <article class="plan">
-        
-        <div class="tag">RESIDENCIAL</div>
-        <h3>Plan Básico</h3>
-        <p class="desc">Para navegación, redes sociales y tareas de estudio.</p>
-        <div class="price"><b>$15</b><span>/mes</span></div>
-        <div class="speed">Velocidad estándar para el hogar</div>
-        <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalación incluida</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soporte técnico</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WiFi amplio</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Navegación ilimitada 24/7</li></ul>
-        <a class="btn btn-dark" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20B%C3%A1sico%20de%20%2415/mes." target="_blank" rel="noopener">Contratar ahora</a>
+      <article class="plan" data-plan="basico">
+        <span class="tag">RESIDENCIAL</span><h3>Básico</h3>
+        <div class="price">$15<small>/mes</small></div>
+        <ul><li>Instalación incluida</li><li>Soporte técnico</li><li>WiFi amplio</li><li>Navegación ilimitada 24/7</li></ul>
+        <a class="btn btn-ghost" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20B%C3%A1sico%20de%20%2415%2Fmes." target="_blank" rel="noopener">Contratar</a>
       </article>
-      <article class="plan">
-        
-        <div class="tag">ESPECIAL</div>
-        <h3>Plan Tercera Edad</h3>
-        <p class="desc">Pensado para que los adultos mayores estén siempre conectados.</p>
-        <div class="price"><b>$18</b><span>/mes</span></div>
-        <div class="speed">Conectividad garantizada</div>
-        <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalación incluida</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soporte paciente y directo</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WiFi en todo el domicilio</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A6B43" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comunicación continua con tu familia</li></ul>
-        <a class="btn btn-dark" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Tercera%20Edad%20de%20%2418/mes." target="_blank" rel="noopener">Contratar ahora</a>
+      <article class="plan" data-plan="tercera">
+        <span class="tag">ESPECIAL</span><h3>Tercera Edad</h3>
+        <div class="price">$18<small>/mes</small></div>
+        <ul><li>Instalación incluida</li><li>Soporte paciente y directo</li><li>WiFi en todo el domicilio</li><li>Siempre cerca de la familia</li></ul>
+        <a class="btn btn-ghost" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Tercera%20Edad%20de%20%2418%2Fmes." target="_blank" rel="noopener">Contratar</a>
       </article>
-      <article class="plan featured">
+      <article class="plan" data-plan="familiar">
         <span class="badge">MÁS POPULAR</span>
-        <div class="tag">FAMILIAR / GAMING</div>
-        <h3>Plan Familiar</h3>
-        <p class="desc">Para trabajar, estudiar y divertirse todos al mismo tiempo.</p>
-        <div class="price"><b>$20</b><span>/mes</span></div>
-        <div class="speed">Alta velocidad multidispositivo</div>
-        <ul class="checks"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Instalación incluida</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soporte técnico prioritario</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WiFi de alta cobertura</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Optimizado para streaming y juegos</li></ul>
-        <a class="btn btn-accent" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Familiar%20de%20%2420/mes." target="_blank" rel="noopener">Contratar ahora</a>
+        <span class="tag">FAMILIAR / GAMING</span><h3>Familiar</h3>
+        <div class="price">$20<small>/mes</small></div>
+        <ul><li>Instalación incluida</li><li>Soporte prioritario</li><li>WiFi de alta cobertura</li><li>Streaming y juegos a la vez</li></ul>
+        <a class="btn btn-lime" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20me%20interesa%20el%20Plan%20Familiar%20de%20%2420%2Fmes." target="_blank" rel="noopener">Contratar</a>
       </article>
     </div>
-    <p class="note">Instalación en 24 a 48 horas hábiles · Soporte técnico local · Libertad sin contratos forzosos</p>
   </div>
 </section>
 
-<section id="servicios" class="section band">
+<!-- COBERTURA -->
+<section class="section" id="cobertura">
   <div class="wrap">
-    <div class="head-row">
-      <div style="display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Tecnología integral</span><h2 class="title">Mucho más que conexión</h2></div>
-      <p class="lead">Soluciones para hogar y empresa: seguridad, automatización y software hechos a la medida.</p>
+    <div class="head reveal">
+      <h2>Escribe tu sector. <span class="hl">Te decimos al instante si llegamos.</span></h2>
+      <p>20 sectores y comunidades conectados en la provincia del Cañar.</p>
     </div>
-    <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11l4-3v12l-4-3H3zM7 17v3"/></svg></div>
+    <div class="cov reveal">
+      <div class="panel">
+        <div class="search" role="combobox" aria-expanded="false" aria-owns="suggest" aria-haspopup="listbox" id="searchBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label for="zoneInput" class="sr-only">Escribe tu sector o comunidad</label>
+          <input id="zoneInput" type="text" autocomplete="off" placeholder="Ej. Tambo, Ingapirca, Sisid…" aria-autocomplete="list" aria-controls="suggest">
+        </div>
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+        <div class="cov-result" id="covResult" aria-live="polite">
+          <p>Empieza a escribir y elige tu sector de la lista.</p>
+        </div>
+      </div>
+      <div class="radar">
+        <span class="radar-label">Red troncal · Cañar · <span id="radarZone">Tambo</span></span>
+        <canvas id="radar" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Mucho más que internet.</h2>
+      <p>Seguridad, automatización y software para tu hogar o tu negocio. Pasa el cursor para ver qué incluye.</p>
+    </div>
+    <div class="bento reveal">
+      <article class="tile big mascot-tile" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11l4-3v12l-4-3H3zM7 17v3"/></svg></div>
         <h3>Cámaras de seguridad</h3>
-        <p>Videovigilancia HD con acceso remoto.</p>
-        <ul><li>Cámaras EZVIZ HD y 2K+</li><li>Visión nocturna a color y audio 2 vías</li><li>Monitoreo en tiempo real desde el celular</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20C%C3%A1maras%20de%20seguridad" target="_blank" rel="noopener">Cotizar →</a>
+        <p style="max-width:52%">Videovigilancia HD y 2K+ con visión nocturna a color y audio de 2 vías.</p>
+        <div class="more" style="max-width:52%">Monitoreo en tiempo real desde tu celular, instaladas por nuestro equipo. <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%20c%C3%A1maras" target="_blank" rel="noopener">Cotizar →</a></div>
+        <img src="frames/mascota/f010.webp" alt="" width="720" height="720" loading="lazy">
       </article>
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></div>
-        <h3>Alarmas</h3>
-        <p>Sistemas con monitoreo 24/7.</p>
-        <ul><li>Sensores de intrusión y apertura</li><li>Notificaciones inmediatas al celular</li><li>Batería de respaldo anti-cortes</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20Alarmas" target="_blank" rel="noopener">Cotizar →</a>
+      <article class="tile" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></div>
+        <h3>Alarmas</h3><p>Monitoreo 24/7 con alertas al celular.</p>
+        <div class="more">Sensores de intrusión y batería de respaldo. <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%20alarmas" target="_blank" rel="noopener">Cotizar →</a></div>
       </article>
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
-        <h3>Cierres eléctricos</h3>
-        <p>Automatización de puertas y portones.</p>
-        <ul><li>Motores para portones corredizos y batientes</li><li>Apertura por control y celular</li><li>Cerraduras magnéticas de alta resistencia</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20Cierres%20el%C3%A9ctricos" target="_blank" rel="noopener">Cotizar →</a>
+      <article class="tile wide" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Cierres eléctricos</h3><p>Portones y puertas que abres con control o desde el celular.</p>
+        <div class="more">Motores corredizos y batientes, cerraduras magnéticas. <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%20cierres%20el%C3%A9ctricos" target="_blank" rel="noopener">Cotizar →</a></div>
       </article>
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div>
-        <h3>Domotización</h3>
-        <p>Automatiza tu hogar con sistemas inteligentes.</p>
-        <ul><li>Control de iluminación y tomas</li><li>Automatización por horarios</li><li>Control remoto desde app móvil</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20Domotizaci%C3%B3n" target="_blank" rel="noopener">Cotizar →</a>
+      <article class="tile wide" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></div>
+        <h3>Casa inteligente y domótica</h3><p>Luces, tomas y horarios automáticos desde una app.</p>
+        <div class="more">Integración de sensores y ahorro de energía. <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%20dom%C3%B3tica" target="_blank" rel="noopener">Cotizar →</a></div>
       </article>
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></div>
-        <h3>Casas inteligentes</h3>
-        <p>Transforma tu vivienda con tecnología.</p>
-        <ul><li>Integración completa de sensores</li><li>Gestión inteligente de energía</li><li>Confort y seguridad para tu familia</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20Casas%20inteligentes" target="_blank" rel="noopener">Cotizar →</a>
-      </article>
-      <article class="svc">
-        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FD17A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
-        <h3>Desarrollo de software</h3>
-        <p>Soluciones personalizadas para empresas.</p>
-        <ul><li>Sistemas web y plataformas a medida</li><li>Digitalización de cobros y procesos</li><li>Arquitectura escalable en la nube</li></ul>
-        <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%3A%20Desarrollo%20de%20software" target="_blank" rel="noopener">Cotizar →</a>
+      <article class="tile tile-full" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+        <h3>Desarrollo de software</h3><p>Sistemas web a medida, digitalización de cobros y procesos, arquitectura en la nube.</p>
+        <div class="more">Como el sistema de gestión con el que TelTec administra su propia red. <a href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20cotizar%20un%20software" target="_blank" rel="noopener">Cotizar →</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="cobertura" class="section">
-  <div class="wrap coverage">
-    <div class="coverage-copy">
-      <span class="eyebrow">Red provincial Cañar</span>
-      <h2 class="title">Llegamos donde otros no llegan</h2>
-      <p class="lead">Nuestra fibra conecta 20 sectores y comunidades confirmados. Si tu punto exacto necesita validación técnica, coordinamos una inspección de campo.</p>
-      <div class="filters" role="group" aria-label="Filtrar zonas">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">Todas (20)</button>
-        <button type="button" class="chip" data-filter="rural" aria-pressed="false">Rurales</button>
-        <button type="button" class="chip" data-filter="urbano" aria-pressed="false">Centros poblados</button>
-        <button type="button" class="chip" data-filter="comercial" aria-pressed="false">Negocios</button>
-      </div>
-      <a class="btn btn-dark" style="align-self:flex-start;margin-top:8px" href="https://wa.me/593984517703?text=Hola%20TelTec%20Net%2C%20quiero%20consultar%20la%20cobertura%20en%20mi%20sector." target="_blank" rel="noopener">Consultar disponibilidad</a>
-    </div>
-    <div class="coverage-list">
-      <div class="zone-count" aria-live="polite"><span id="zoneCount">20</span> zonas disponibles para conexión</div>
-      <div class="zones" id="zones">
-          <div class="zone" data-type="rural"><div><b>Ana María</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="urbano"><div><b>Caguanapamba Centro</b><small>Centro poblado</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Cajón Tambo</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Cashaloma</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="comercial"><div><b>Centro de acopio Sisid</b><small>Negocios y locales</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="comercial"><div><b>Centro de acopio Vende Leche</b><small>Negocios y locales</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Churuguayco</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Cullcaloma</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Galuay</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="urbano"><div><b>Ingapirca</b><small>Centro poblado</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Lirio Loma</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Marco Pamba</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Naug Nag</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Rumiloma</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Sisid Anejo</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Sisid Centro</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="urbano"><div><b>Tambo</b><small>Centro poblado</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="urbano"><div><b>Tambo Reservorio</b><small>Centro poblado</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Zarapamba</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-          <div class="zone" data-type="rural"><div><b>Zharo</b><small>Comunidad rural</small></div><span class="ok" title="Disponible"></span><span class="sr-only">Disponible</span></div>
-      </div>
+<!-- TESTIMONIOS -->
+<section class="section" style="padding-top:40px">
+  <div class="wrap"><div class="head reveal"><h2>Hogares y negocios que ya navegan con nosotros</h2></div></div>
+  <div class="marquee" aria-label="Testimonios de clientes">
+    <div class="track" id="track">
+      <figure class="quote"><blockquote>“Increíble velocidad y estabilidad. Por fin un internet que no se cae en mis reuniones.”</blockquote><figcaption><span class="av">JP</span><span><strong>Juan Pérez</strong>Residencia · Cañar</span></figcaption></figure>
+      <figure class="quote"><blockquote>“La instalación fue rapidísima y el soporte es muy atento. Mi local trabaja mucho mejor.”</blockquote><figcaption><span class="av">ML</span><span><strong>María López</strong>Dueña de negocio</span></figcaption></figure>
+      <figure class="quote"><blockquote>“El ping es bajísimo, ideal para jugar en línea. Y el precio es muy competitivo.”</blockquote><figcaption><span class="av">CG</span><span><strong>Carlos Guamán</strong>Estudiante / Gamer</span></figcaption></figure>
+      <figure class="quote"><blockquote>“Ahora todos en casa podemos estar conectados al mismo tiempo sin que se ponga lento.”</blockquote><figcaption><span class="av">AQ</span><span><strong>Ana Quizhpi</strong>Familia</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section dark">
+<!-- FAQ -->
+<section class="section" id="faq">
   <div class="wrap">
-    <h2 class="title">Hogares y negocios del Cañar ya navegan con nosotros</h2>
-    <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
-      <figure class="quote">
-        <blockquote>“Increíble velocidad y estabilidad. Por fin un internet que no se cae durante mis reuniones de trabajo.”</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">JP</span><span><strong>Juan Pérez</strong><small>Residencia · Cañar</small></span></figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote>“La instalación fue rapidísima y el soporte técnico es muy atento. Mi local trabaja mucho mejor.”</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">ML</span><span><strong>María López</strong><small>Dueña de negocio</small></span></figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote>“El ping es bajísimo, ideal para jugar en línea. Y el precio es muy competitivo en la zona.”</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">CG</span><span><strong>Carlos Guamán</strong><small>Estudiante / Gamer</small></span></figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote>“Ahora todos en casa podemos estar conectados al mismo tiempo sin que se ponga lento.”</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">AQ</span><span><strong>Ana Quizhpi</strong><small>Familia</small></span></figcaption>
-      </figure>
+    <div class="head reveal" style="justify-content:center;text-align:center"><h2>Preguntas frecuentes</h2></div>
+    <div class="faq reveal">
+      <details><summary>¿Cómo puedo contratar el servicio?</summary><p>Escríbenos por WhatsApp o llámanos al 098 451 7703. Validamos la cobertura en tu sector y coordinamos la instalación.</p></details>
+      <details><summary>¿En cuánto tiempo instalan el servicio?</summary><p>Entre 24 y 48 horas hábiles una vez confirmada la cobertura en tu sector.</p></details>
+      <details><summary>¿Qué pasa si tengo problemas con mi conexión?</summary><p>Nuestro soporte técnico local atiende 24/7 por WhatsApp y monitoreamos la red constantemente.</p></details>
+      <details><summary>¿Tienen planes para empresas o negocios?</summary><p>Sí. Diseñamos soluciones a medida para negocios y locales; escríbenos para una cotización.</p></details>
+      <details><summary>¿Cuáles son los métodos de pago?</summary><p>[COMPLETAR: transferencia, depósito, efectivo en oficina…]</p></details>
     </div>
   </div>
 </section>
 
-<section id="faq" class="section">
-  <div class="wrap faq">
-    <h2 class="title">Preguntas frecuentes</h2>
-    <div class="faq-list">
-      <details><summary>¿Cómo puedo contratar el servicio?<span class="plus" aria-hidden="true">+</span></summary><p>Escríbenos por WhatsApp o llámanos al 098 451 7703. Validamos la cobertura en tu sector y coordinamos la instalación.</p></details>
-      <details><summary>¿En cuánto tiempo instalan el servicio?<span class="plus" aria-hidden="true">+</span></summary><p>Entre 24 y 48 horas hábiles una vez confirmada la cobertura en tu sector.</p></details>
-      <details><summary>¿Qué pasa si tengo problemas con mi conexión?<span class="plus" aria-hidden="true">+</span></summary><p>Nuestro soporte técnico local atiende 24/7 por WhatsApp. Monitoreamos la red constantemente para resolverlo cuanto antes.</p></details>
-      <details><summary>¿Tienen planes para empresas o negocios?<span class="plus" aria-hidden="true">+</span></summary><p>Sí. Diseñamos soluciones a medida para negocios y locales; escríbenos para una cotización.</p></details>
-      <details><summary>¿Cuáles son los métodos de pago disponibles?<span class="plus" aria-hidden="true">+</span></summary><p>[COMPLETAR: métodos de pago — transferencia, depósito, efectivo en oficina…]</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="contacto" class="section" style="padding-top:0">
+<!-- CTA FINAL -->
+<section class="section" id="contacto" style="padding-top:20px">
   <div class="wrap">
-    <div class="contact">
-      <div class="contact-info">
-        <h2>Contáctanos</h2>
-        <div class="info-grid">
-          <div><small>Teléfono y WhatsApp</small><a href="tel:+593984517703">098 451 7703</a></div>
-          <div><small>Correo</small><a href="mailto:info@teltecnet.com">info@teltecnet.com</a></div>
-          <div><small>Oficina principal</small><p>Av. 24 de Mayo 123,<br>Centro de Azogues, Cañar</p></div>
-          <div><small>Horario</small><p>Lun–Vie 8:00–18:00<br>Sáb 8:00–14:00</p></div>
-        </div>
-        <div class="help-box">
-          <h3>¿Dudas técnicas sobre tu sector?</h3>
-          <p>Habla directamente con un asesor. Atención técnica y cotizaciones 24/7.</p>
-          <a class="btn btn-accent btn-sm" href="https://wa.me/593984517703" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <div class="final reveal">
+      <div>
+        <h2>¿Listo para <span class="hl">conectarte</span>?</h2>
+        <p>098 451 7703 · info@teltecnet.com · Av. 24 de Mayo 123, Azogues<br>Lun–Vie 8:00–18:00 · Sáb 8:00–14:00</p>
+        <div class="hero-ctas" style="margin-top:0">
+          <a class="btn btn-lime magnetic" href="https://wa.me/593984517703" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn-ghost magnetic" href="tel:+593984517703">Llamar ahora</a>
         </div>
       </div>
-      <form class="form" id="contactForm" novalidate>
-        <h3>Envíanos tu consulta</h3>
-        <p>Te respondemos en minutos por WhatsApp o llamada.</p>
-        <label>Tu nombre<input name="nombre" type="text" autocomplete="name" required></label>
-        <label>Teléfono / WhatsApp<input name="telefono" type="tel" autocomplete="tel" required></label>
-        <label>Sector o comunidad en Cañar<input name="sector" type="text" list="sectores" required></label>
-        <datalist id="sectores"><option value="Ana María"><option value="Caguanapamba Centro"><option value="Cajón Tambo"><option value="Cashaloma"><option value="Centro de acopio Sisid"><option value="Centro de acopio Vende Leche"><option value="Churuguayco"><option value="Cullcaloma"><option value="Galuay"><option value="Ingapirca"><option value="Lirio Loma"><option value="Marco Pamba"><option value="Naug Nag"><option value="Rumiloma"><option value="Sisid Anejo"><option value="Sisid Centro"><option value="Tambo"><option value="Tambo Reservorio"><option value="Zarapamba"><option value="Zharo"></datalist>
-        <label>Plan o servicio de interés<select name="plan"><option>Plan Familiar — $20</option><option>Plan Tercera Edad — $18</option><option>Plan Básico — $15</option><option>Plan Personalizado — $10</option><option>Cámaras, alarmas u otro servicio</option></select></label>
-        <p class="form-error" id="formError" role="alert"></p>
-        <button class="btn btn-accent" type="submit">Iniciar consulta por WhatsApp</button>
-      </form>
+      <img src="frames/mascota/f110.webp" alt="" width="720" height="720" loading="lazy">
     </div>
   </div>
 </section>
@@ -294,19 +298,36 @@
 
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand"><img src="img/logo-teltec.webp" alt="TelTec Net" width="146" height="56"><span>Internet &amp; Tecnología · Cañar, Ecuador</span></div>
-      <nav class="nav" aria-label="Pie de página">
-        <a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#cobertura">Cobertura</a><a href="#contacto">Contacto</a><a href="3d.html">Experiencia 3D</a>
-        <a href="#" data-social="facebook">Facebook</a><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="tiktok">TikTok</a>
-      </nav>
-    </div>
-    <div class="footer-bottom"><span>© <span data-year>2026</span> TelTec Net. Todos los derechos reservados.</span><span><a href="#">Términos</a> · <a href="#">Privacidad</a></span></div>
+    <img src="img/logo-teltec.webp" alt="TelTec Net" width="120" height="46">
+    <nav aria-label="Pie de página">
+      <a href="#planes">Planes</a><a href="#cobertura">Cobertura</a><a href="#servicios">Servicios</a><a href="#faq">Preguntas</a><a href="3d.html">Experiencia 3D</a>
+      <a href="#" data-social="facebook">Facebook</a><a href="#" data-social="instagram">Instagram</a><a href="#" data-social="tiktok">TikTok</a>
+    </nav>
+    <span>© <span data-year>2026</span> TelTec Net · Cañar, Ecuador</span>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/593984517703" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<!-- ASISTENTE -->
+<div class="bot-hello" id="botHello" aria-hidden="true">¡Hola! ¿Te ayudo a elegir plan?</div>
+<button class="bot-fab" id="botFab" aria-label="Abrir asistente de TelTec Net" aria-expanded="false" aria-controls="chat">
+  <img src="img/mascota-avatar.webp" alt="" width="160" height="160">
+</button>
+<section class="chat" id="chat" hidden aria-label="Asistente de TelTec Net">
+  <div class="chat-head">
+    <img src="img/mascota-avatar.webp" alt="" width="42" height="42">
+    <div><b>Asistente T&amp;T</b><small>● En línea</small></div>
+    <button class="chat-close" id="chatClose" aria-label="Cerrar asistente">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-form" id="chatForm">
+    <label for="chatInput" class="sr-only">Escribe tu pregunta</label>
+    <input id="chatInput" type="text" placeholder="Escribe tu pregunta…" autocomplete="off">
+    <button type="submit" aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</section>
+
 <script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script src="js/futuro.js"></script>
 </body>
 </html>

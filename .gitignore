@@ -1,0 +1,7 @@
+# Carpeta temporal del deploy
+public/
+.wrangler/
+node_modules/
+.DS_Store
+herramientas/mascota-3d/raw/
+herramientas/mascota-3d/mascot
